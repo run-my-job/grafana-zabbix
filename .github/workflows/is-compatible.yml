@@ -4,7 +4,7 @@ permissions: {}
 
 jobs:
   compatibilitycheck:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,4 +18,5 @@ jobs:
       - name: Build plugin
         run: yarn build
       - name: Compatibility check
-        run: npx @grafana/levitate@latest is-compatible --path src/module.ts --target @grafana/data,@grafana/ui,@grafana/runtime
+        run: npx @grafana/levitate@latest is-compatible --path src/module.ts 
+          --target @grafana/data,@grafana/ui,@grafana/runtime
